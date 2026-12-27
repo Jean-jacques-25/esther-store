@@ -25,11 +25,18 @@ aside{position:fixed;z-index:9;top:0;bottom:0;right:0;width:min(92vw,380px);back
 #intro{position:fixed;inset:0;z-index:30;background:#fff;display:grid;place-items:center;animation:part .7s 2.2s forwards}#intro b{font:800 23vw 'Bodoni Moda';background:url(img/kente.jpg) 0 0/50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tissu 2.5s}@keyframes tissu{to{background-position:100% 100%}}@keyframes part{to{opacity:0;visibility:hidden}}
 dialog{margin:auto;border:0;border-radius:22px;padding:16px;width:min(88vw,340px);text-align:center;color:#2b2430}dialog::backdrop{background:#0009}dialog img{width:100%;height:42vh;object-fit:contain;border-radius:14px}dialog button{margin:5px 3px}
 #rang{display:flex;gap:8px;margin:12px auto}#rang .carte{flex:1;height:30vh;border-radius:100px 100px 14px 14px}#rang img{width:100%;height:100%;object-fit:cover;object-position:top}
+#defile.vu{display:flex;flex-direction:column;gap:10px;overflow-x:hidden;overflow-y:auto;padding-bottom:16px}
+#scene{position:relative;flex:1 0 360px;overflow:hidden}
+.geant{position:absolute;top:4%;left:2%;width:96%;font:800 150px 'Bodoni Moda',serif;fill:#fffc}
+.pose{bottom:0;height:91%}
+.info{position:static;order:2;text-align:center}.info h1{font-size:clamp(24px,7vw,44px)}
+#mini{position:static;order:3;display:flex;justify-content:center;flex-shrink:0}
+#intro b{text-align:center;line-height:1.05;font-size:min(22vw,160px)}
 </style></head><body>
-<div id="intro"><b>ESTHER</b></div>
+<div id="intro"><b>ESTHER<br>STORE</b></div>
 <header><span class="logo">ESTHER STORE</span><button id="sac"></button><nav></nav></header>
 <main>
-<section id="defile"><div class="geant">ESTHER</div><div id="scene"></div><div id="mini"></div><div class="info"><h1 id="nom"></h1><p id="prix"></p><button class="plein" id="choisir">Choisir cette tenue</button> <button id="prec" aria-label="Précédent">‹</button> <button id="suiv" aria-label="Suivant">›</button></div></section>
+<section id="defile"><div id="scene"><svg class="geant" viewBox="0 0 600 150" aria-hidden="true"><text x="5" y="130" textLength="590" lengthAdjust="spacingAndGlyphs">ESTHER</text></svg></div><div id="mini"></div><div class="info"><h1 id="nom"></h1><p id="prix"></p><button class="plein" id="choisir">Choisir cette tenue</button> <button id="prec" aria-label="Précédent">‹</button> <button id="suiv" aria-label="Suivant">›</button></div></section>
 <section id="nouveautes"><h2>Les nouveautés<br>d’Esther</h2><div class="piste"></div></section>
 <section id="mouvement"><div id="film"><img alt=""><figcaption></figcaption></div></section>
 <section id="collection"><h2>La collection</h2><div class="filtres"></div><div class="bento"></div></section>
@@ -43,7 +50,7 @@ const D=PRODUITS.slice(0,6),FONDS=["#ddd4f0","#cfeaea","#f3d3e1","#f6e0c4","#d3e
 let i=0,vue="defile",panier=[];try{panier=JSON.parse(localStorage.getItem("panier"))||[]}catch(e){}
 $("nav").innerHTML=V.map(v=>`<button data-vue="${v[0]}">${v[1]}</button>`).join("");
 function montre(v){vue=v;$$("main>section").forEach(s=>s.classList.toggle("vu",s.id==v));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.vue==v));document.body.classList.toggle("accueil",v=="defile");const o=$("nav .on");$("nav").scrollLeft=o.offsetLeft-$("nav").clientWidth/3;document.body.style.background=v=="defile"?FONDS[i]:"#f4ecee"}
-$("#scene").innerHTML=D.map((p,k)=>`<img class="pose" src="img/${p.id}.png" alt="${p.nom}" data-k="${k}">`).join("");$("#mini").innerHTML=D.map((p,k)=>`<img src="${p.img}" alt="${p.nom}" data-k="${k}">`).join("");
+$("#scene").innerHTML+=D.map((p,k)=>`<img class="pose" src="img/${p.id}.png" alt="${p.nom}" data-k="${k}">`).join("");$("#mini").innerHTML=D.map((p,k)=>`<img src="${p.img}" alt="${p.nom}" data-k="${k}">`).join("");
 function defile(){$$(".pose").forEach((e,k)=>{const r=(k-i+6)%6;e.style.transform=`translateX(calc(-50% + ${[14,-7,-20,-30,-38,-45][r]}vw)) scale(${[1.08,.82,.68,.57,.48,.4][r]})`;e.style.zIndex=6-r;e.style.filter=`blur(${[0,1,2,4,6,8][r]}px) drop-shadow(0 10px 10px #0003)`});$("#nom").textContent=D[i].nom;$("#prix").innerHTML=prix(D[i]);if(vue=="defile")document.body.style.background=FONDS[i]}
 const va=k=>{i=(k+6)%6;defile()};$("#suiv").onclick=()=>va(i+1);$("#prec").onclick=()=>va(i-1);$("#choisir").onclick=()=>demande(D[i].id);setInterval(()=>{if(vue=="defile"&&!$("aside.ouvert"))va(i+1)},3800);
 $(".piste").innerHTML=["br","bro","bm","p1","rvi","d6","rm","bb","d2"].map(P).map(p=>`<figure data-voir="${p.id}"><img src="${p.img}" alt=""><figcaption>${p.nom}<br>${prix(p)}</figcaption></figure>`).join("");
