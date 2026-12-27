@@ -1,10 +1,36 @@
-// Modifiez ce fichier : noms et prix sont PROVISOIRES (prix: null = "Prix sur demande")
-const WHATSAPP = "22996530500";
-const PRODUITS = [
- {id:"rose",nom:"Ensemble Fête",img:"img/rose.jpg",teinte:"rose",fond:"#f3d3e1",cat:"Femme",prix:null},
- {id:"vert",nom:"Ensemble Émeraude",img:"img/vert.jpg",teinte:"vert",fond:"#cfe6dc",cat:"Femme",prix:null},
- {id:"bleu",nom:"Robe Nuit Bleue",img:"img/bleu.jpg",teinte:"bleu",fond:"#cfdaf0",cat:"Femme",prix:null},
- {id:"haut",nom:"Haut Plumes",img:"img/haut.jpg",teinte:"vert",fond:"#dbe9cc",cat:"Femme",prix:null},
- {id:"dentelle",nom:"Dentelle Royale",img:"img/dentelle.jpg",teinte:"bleu",fond:"#c9d6fa",cat:"Tissu",prix:null},
- {id:"wax",nom:"Pagne Éventail",img:"img/wax.jpg",teinte:"vert",fond:"#d2e8e6",cat:"Tissu",prix:null}
-];
+const WHATSAPP="22996530500";
+// [id, nom, catégorie, couleur, prix, ancien prix, autres vues] ; prix vide = sur demande
+const PRODUITS=[
+["bvi","Blouse + jupe Améthyste","Blouses et jupes","violet",60000,66000,[]],
+["bt","Blouse + jupe Lagon","Blouses et jupes","vert",60000,66000,[]],
+["rf","Robe longue Fuchsia","Robes longues","rose",10000,12000,[]],
+["ro","Robe longue Ambre","Robes longues","orange",10000,12000,[]],
+["bv","Blouse + jupe Émeraude","Blouses et jupes","vert",60000,66000,['bv2']],
+["rb","Robe longue Indigo","Robes longues","bleu",10000,12000,[]],
+["bm","Blouse + jupe Cuivre","Blouses et jupes","orange",60000,66000,[]],
+["bb","Blouse + jupe Azur","Blouses et jupes","bleu",60000,66000,[]],
+["br","Blouse + jupe Saphir","Blouses et jupes","bleu",60000,66000,[]],
+["bro","Blouse + jupe Orchidée","Blouses et jupes","rose",60000,66000,[]],
+["rg","Robe longue Forêt","Robes longues","vert",10000,12000,['rg2']],
+["rbo","Robe longue Royale","Robes longues","bleu",10000,12000,[]],
+["rvi","Robe longue Prune","Robes longues","violet",10000,12000,[]],
+["rr","Robe longue Corail","Robes longues","rouge",10000,12000,[]],
+["rm","Robe longue Bordeaux","Robes longues","rouge",10000,12000,[]],
+["p1","Ensemble perlé Jardin","Perlés","vert",16000,17500,[]],
+["p2","Ensemble perlé Ciel","Perlés","bleu",16000,17500,[]],
+["p3","Ensemble perlé Émeraude","Perlés","vert",16000,17500,[]],
+["p4","Ensemble perlé Nuit","Perlés","bleu",16000,17500,[]],
+["p5","Ensemble perlé Perle","Perlés","bleu",16000,17500,[]],
+["d1","Swiss lace Ciel","Dentelles","bleu",0,0,[]],
+["d2","Swiss lace Roi","Dentelles","bleu",0,0,[]],
+["d3","Swiss lace Turquoise","Dentelles","bleu",0,0,[]],
+["d4","Swiss lace Neige","Dentelles","blanc",0,0,[]],
+["d5","Swiss lace Lilas","Dentelles","violet",0,0,[]],
+["d6","Swiss lace Or","Dentelles","orange",0,0,[]],
+["d7","Swiss lace Indigo","Dentelles","violet",0,0,[]],
+["d8","Swiss lace Ivoire","Dentelles","blanc",0,0,[]],
+["wax","Grand super wax originaux","Pagnes","vert",118000,120000,[]],
+["superwax","Super wax originaux","Pagnes","bleu",0,0,[]],
+["kente","Kente Gold, 6 yards","Pagnes","orange",0,0,[]],
+["holland","Holland wax","Pagnes","vert",0,0,[]],
+].map(([id,nom,cat,teinte,prix,avant,vues])=>({id,nom,cat,teinte,prix,avant,img:`img/${id}.jpg`,vues:[id,...vues]}));

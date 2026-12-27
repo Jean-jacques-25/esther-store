@@ -1,58 +1,76 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Esther Store, Cotonou</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Esther Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--encre:#2a1020;--vin:#8a1538}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font:16px/1.5 Figtree,sans-serif;color:var(--encre);background:#fbf7f9}h1,h2,.logo{font-family:'Bodoni Moda',serif}
-header{position:sticky;top:0;z-index:5;background:#fbf7f9ee;padding:10px 16px}.haut{display:flex;justify-content:space-between;align-items:center}.logo{font-size:1.3rem;font-weight:800}
-nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px}nav a{color:inherit;text-decoration:none;white-space:nowrap;padding:4px 12px;border-radius:20px;background:#fff}
-button,.btn{font:600 .95rem Figtree,sans-serif;border:0;border-radius:30px;padding:10px 18px;background:var(--vin);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-button.doux{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1px #0002}button.actif{background:var(--encre);color:#fff}
-#intro{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;animation:part .8s 2s forwards;pointer-events:none}
-#intro b{font:800 22vw 'Bodoni Moda',serif;background:url(img/wax.jpg) center/45%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tissu 2s}
-@keyframes part{to{opacity:0;visibility:hidden}}@keyframes tissu{to{background-position:100% 100%}}
-#defile{transition:background .8s;padding:20px 16px 28px;overflow:hidden;position:relative;text-align:center}
-#geant{position:absolute;top:0;left:0;right:0;font:800 27vw/1 'Bodoni Moda',serif;color:#fff9}
-#scene{position:relative;height:min(115vw,460px);margin-top:8vw}
-.pose{position:absolute;bottom:0;left:50%;width:min(68vw,330px);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 8px 8px;transition:.8s;transform-origin:bottom}
-h1{font-size:2rem}h2{font-size:1.8rem;margin-bottom:12px}section{padding:32px 16px;max-width:900px;margin:auto}#defile{max-width:none}
-.filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.carte img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;cursor:zoom-in}.carte button{padding:6px 14px}
-#film{width:min(80vw,320px);aspect-ratio:9/16;margin:auto;overflow:hidden;border-radius:18px;position:relative;background:#000}
-#film img{width:100%;height:100%;object-fit:cover;animation:zoom 3.5s linear infinite alternate}@keyframes zoom{to{transform:scale(1.18)}}
-#film p{position:absolute;bottom:16px;left:16px;color:#fff;font-weight:600;text-shadow:0 1px 6px #000}
-.show img{width:150px;border-radius:50%}
-dialog{border:0;border-radius:16px;width:min(94vw,440px);padding:18px;color:inherit}dialog img{width:100%}input,select{width:100%;padding:10px;margin:5px 0;font:inherit}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+*{box-sizing:border-box;margin:0;padding:0}body{font:15px Figtree,sans-serif;color:#2b2430;height:100dvh;overflow:hidden;background:#f3d3e1;transition:background .9s}
+button{font:600 14px Figtree;border:0;border-radius:30px;padding:10px 16px;background:#ffffffcc;color:inherit;cursor:pointer}.on,.plein{background:#2b2430;color:#fff}
+body:not(.accueil) header{background:#f4ecee}header{position:fixed;z-index:8;inset:0 0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px}.logo{font:800 20px 'Bodoni Moda'}
+nav{position:relative;display:flex;gap:2px;overflow-x:auto;background:#ffffffb0;backdrop-filter:blur(10px);border-radius:30px;padding:4px;order:3;max-width:100%;margin:auto}nav button{background:none;padding:7px 12px;white-space:nowrap}nav .on{background:#2b2430}
+main>section{position:fixed;inset:0;padding:112px 14px 20px;overflow:auto;display:none}main>section.vu{display:block}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em}h1{font-size:clamp(30px,6vw,58px)}h2{font-size:clamp(28px,5vw,50px);margin-bottom:14px}
+#defile.vu{overflow:hidden}.geant{position:absolute;top:13%;width:100%;left:0;text-align:center;font:800 31vw/1 'Bodoni Moda';color:#fffc}
+.pose{position:absolute;bottom:23%;height:62%;left:50%;transition:transform 1s cubic-bezier(.7,0,.2,1),filter 1s,opacity .6s;transform-origin:bottom;cursor:pointer}
+.info{position:absolute;z-index:7;left:16px;right:16px;bottom:18px}.info p{margin:4px 0 10px}#mini{position:absolute;right:14px;bottom:22px;z-index:7;display:flex;gap:5px}#mini img{width:34px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer}
+s{opacity:.5;margin-left:6px}
+.piste{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18%}.piste figure{flex:0 0 min(64vw,300px);aspect-ratio:9/15;scroll-snap-align:center;border-radius:20px;overflow:hidden;position:relative}
+figure img,#film img{width:100%;height:100%;object-fit:cover;animation:zoom 6s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.2) translateY(-3%)}}
+figcaption{position:absolute;inset:auto 0 0;padding:50px 14px 14px;color:#fff;font-weight:700;background:linear-gradient(#0000,#000b)}
+#film{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;margin:auto;border-radius:20px;overflow:hidden}
+.filtres{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.bento{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));grid-auto-rows:210px;grid-auto-flow:dense;gap:8px}
+.carte{position:relative;border-radius:16px;overflow:hidden;cursor:pointer}.carte:nth-child(5n+1){grid-row:span 2}.carte img{width:100%;height:100%;object-fit:cover;transition:.6s}.carte:hover img{transform:scale(1.08)}
+#trio{display:flex;justify-content:center;align-items:flex-end;height:38vh}#trio img{height:100%;max-width:34%;object-fit:contain;cursor:pointer}
+.pastille{width:14px;height:14px;border-radius:9px;display:inline-block;vertical-align:-2px;margin-right:6px}
+.depot{display:block;text-align:center;border:2px dashed #8a1538;border-radius:20px;background:#fff;padding:18px;cursor:pointer;margin-bottom:14px}.depot b{display:block;font-size:19px;color:#8a1538}.depot img{height:130px;border-radius:12px;display:block;margin:0 auto 10px}.depot img[hidden]{display:none}
+section h2+p,#maison p{line-height:1.6}.boite{background:#fff;border-radius:18px;padding:16px;margin:12px 0;line-height:1.6}ol.boite{padding-left:36px}.portrait{width:min(70vw,300px);border-radius:200px 200px 18px 18px;display:block;margin:0 auto 16px}.large{width:100%;max-width:420px;display:block;margin:18px auto;border-radius:20px}.bande{display:flex;gap:8px}.bande img{width:33%;min-width:0;aspect-ratio:3/4;object-fit:cover;border-radius:14px}main>section:not(#defile)>*{max-width:760px;margin-left:auto;margin-right:auto}
+aside{position:fixed;z-index:9;top:0;bottom:0;right:0;width:min(92vw,380px);background:#fff;color:#2b2430;padding:20px;overflow:auto;transform:translateX(105%);transition:.5s}aside.ouvert{transform:none;box-shadow:0 0 0 100vmax #0007}aside>img{width:100%;border-radius:16px}input{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+#intro{position:fixed;inset:0;z-index:30;background:#fff;display:grid;place-items:center;animation:part .7s 2.2s forwards}#intro b{font:800 23vw 'Bodoni Moda';background:url(img/kente.jpg) 0 0/50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tissu 2.5s}@keyframes tissu{to{background-position:100% 100%}}@keyframes part{to{opacity:0;visibility:hidden}}
+dialog{margin:auto;border:0;border-radius:22px;padding:16px;width:min(88vw,340px);text-align:center;color:#2b2430}dialog::backdrop{background:#0009}dialog img{width:100%;height:42vh;object-fit:contain;border-radius:14px}dialog button{margin:5px 3px}
+#rang{display:flex;gap:8px;margin:12px auto}#rang .carte{flex:1;height:30vh;border-radius:100px 100px 14px 14px}#rang img{width:100%;height:100%;object-fit:cover;object-position:top}
 </style></head><body>
 <div id="intro"><b>ESTHER</b></div>
-<header><div class="haut"><span class="logo">Esther Store</span><button id="ouvrir">Panier (0)</button></div>
-<nav><a href="#defile">Défilé</a><a href="#video">En mouvement</a><a href="#collection">Collection</a><a href="#accorder">Accorder</a><a href="#showroom">Showroom</a></nav></header>
-<div id="defile"><div id="geant" aria-hidden="true">ESTHER</div><div id="scene"></div><h1 id="nom"></h1><p id="prix"></p><button class="doux" id="prec" aria-label="Précédent">‹</button> <button id="choisir">Choisir cette tenue</button> <button class="doux" id="suiv" aria-label="Suivant">›</button></div>
-<section id="video"><h2>En mouvement</h2><div id="film"><img alt=""><p></p></div></section>
-<section id="collection"><h2>La collection</h2><div class="filtres" id="fcat"></div><div class="grille" id="grille"></div></section>
-<section id="accorder"><h2>Votre sac est déjà choisi. Et la tenue ?</h2><div class="filtres" id="fteinte"></div><div class="grille" id="accord"></div></section>
-<section id="showroom" class="show"><h2>Le showroom</h2><img src="img/esther.jpg" alt="La créatrice d’Esther Store"><p>Couture et accessoires de mode pour femmes, hommes et enfants, à Cotonou.</p><p><a class="btn" id="wa">Écrire sur WhatsApp</a></p></section>
-<dialog id="boite"></dialog>
+<header><span class="logo">ESTHER STORE</span><button id="sac"></button><nav></nav></header>
+<main>
+<section id="defile"><div class="geant">ESTHER</div><div id="scene"></div><div id="mini"></div><div class="info"><h1 id="nom"></h1><p id="prix"></p><button class="plein" id="choisir">Choisir cette tenue</button> <button id="prec" aria-label="Précédent">‹</button> <button id="suiv" aria-label="Suivant">›</button></div></section>
+<section id="nouveautes"><h2>Les nouveautés<br>d’Esther</h2><div class="piste"></div></section>
+<section id="mouvement"><div id="film"><img alt=""><figcaption></figcaption></div></section>
+<section id="collection"><h2>La collection</h2><div class="filtres"></div><div class="bento"></div></section>
+<section id="accorder"><h2>Votre sac ou vos chaussures.<br>Et la tenue ?</h2><div id="rang"></div><label class="depot"><img id="apercu" alt="" hidden><b>Importer une photo</b><span>Sac ou chaussures, depuis votre galerie ou l’appareil photo. La photo reste sur votre téléphone.</span><input type="file" accept="image/*" id="photo" hidden></label><p>Ou choisissez la couleur :</p><div class="filtres" id="couleurs"></div><div class="filtres"><button data-mode="meme">Même ton</button><button data-mode="contraste">Contraste</button></div><p id="verdict"></p><div class="bento" id="trio"></div></section>
+<section id="livraison"><h2>Commandez sur WhatsApp,<br>faites-vous livrer</h2><ol class="boite"><li>Choisissez vos articles et ajoutez-les au panier.</li><li>Envoyez la commande sur WhatsApp et confirmez avec nous la taille, le prix et les frais.</li><li>Recevez votre colis à Cotonou, ou par expédition depuis le Bénin.</li></ol><button class="plein" data-parler="Bonjour Esther Store, je souhaite me faire livrer.">Parler sur WhatsApp</button><img class="large" src="img/br.jpg" alt=""></section>
+<section id="maison"><img class="portrait" src="img/esther.jpg" alt="Esther"><h2>Chez Esther</h2><p>Derrière Esther Store, il y a Esther et son goût pour les beaux tissus. À Cotonou, elle habille femmes, hommes et enfants, de la tenue de tous les jours à celle des grandes occasions.</p><div class="boite"><b>Couture et créations sur commande</b><p>Blouses et jupes, robes longues, ensembles brodés et perlés.</p></div><div class="boite"><b>Tissus choisis</b><p>Wax, Kente, bazin et dentelles Swiss.</p></div><div class="boite"><b>En gros comme en détail</b><p>Avec les accessoires qui complètent la tenue.</p></div><div class="bande"><img src="img/bvi.jpg" alt=""><img src="img/ro.jpg" alt=""><img src="img/d2.jpg" alt=""></div><div class="boite"><p>Cotonou, Bénin. Ouvert 24h/24.</p><p>+229 96 53 05 00</p><p>sewaesther2@gmail.com</p><p>Facebook : Esther Store</p></div><button class="plein" data-parler="Bonjour Esther Store">Écrire à Esther</button></section>
+</main><aside></aside><dialog id="q"></dialog>
 <script src="produits.js"></script><script>
-const $=s=>document.querySelector(s),prixTxt=p=>p.prix?p.prix.toLocaleString("fr-FR")+" F CFA":"Prix sur demande";
-let i=0,panier=[];try{panier=JSON.parse(localStorage.getItem("panier"))||[]}catch(e){}
-const scene=$("#scene");scene.innerHTML=PRODUITS.map(p=>`<img class="pose" src="${p.img}" alt="${p.nom}">`).join("");
-function defile(){const n=PRODUITS.length;[...scene.children].forEach((el,k)=>{const r=(k-i+n)%n;el.style.transform=`translateX(calc(-30% - ${r*24}%)) scale(${1-r*.13})`;el.style.zIndex=n-r;el.style.filter=`blur(${r}px)`;el.style.opacity=r>3?0:1});
-const p=PRODUITS[i];$("#defile").style.background=p.fond;$("#nom").textContent=p.nom;$("#prix").textContent=prixTxt(p)}
-const va=d=>{i=(i+d+PRODUITS.length)%PRODUITS.length;defile()};$("#suiv").onclick=()=>va(1);$("#prec").onclick=()=>va(-1);$("#choisir").onclick=()=>ajoute(PRODUITS[i].id);
-let auto=setInterval(()=>va(1),4000);$("#defile").onpointerdown=()=>clearInterval(auto);
-const carte=p=>`<div class="carte"><img src="${p.img}" alt="${p.nom}" data-voir="${p.id}"><b>${p.nom}</b><br>${prixTxt(p)}<br><button data-add="${p.id}">Ajouter</button></div>`;
-function filtres(zone,cible,cle){const v=["Tout",...new Set(PRODUITS.map(p=>p[cle]))];$(zone).innerHTML=v.map(x=>`<button class="doux">${x}</button>`).join("");
-const mettre=x=>{$(cible).innerHTML=PRODUITS.filter(p=>x=="Tout"||p[cle]==x).map(carte).join("");[...$(zone).children].forEach(b=>b.classList.toggle("actif",b.textContent==x))};
-[...$(zone).children].forEach(b=>b.onclick=()=>mettre(b.textContent));mettre("Tout")}
-filtres("#fcat","#grille","cat");filtres("#fteinte","#accord","teinte");
-let k=0;const film=()=>{const p=PRODUITS[k++%PRODUITS.length];$("#film img").src=p.img;$("#film p").textContent=p.nom};film();setInterval(film,3500);
-function sauve(){try{localStorage.setItem("panier",JSON.stringify(panier))}catch(e){}$("#ouvrir").textContent=`Panier (${panier.length})`}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],P=id=>PRODUITS.find(p=>p.id==id),f=n=>n.toLocaleString("fr-FR")+" F CFA",prix=p=>p.prix?f(p.prix)+(p.avant?`<s>${f(p.avant)}</s>`:""):"Prix sur demande";
+const D=PRODUITS.slice(0,6),FONDS=["#ddd4f0","#cfeaea","#f3d3e1","#f6e0c4","#d3e8d8","#cfdaf0"],V=[["defile","Défilé"],["nouveautes","Nouveautés"],["mouvement","En mouvement"],["collection","Collection"],["accorder","Accorder"],["livraison","Livraison"],["maison","Chez Esther"]];
+let i=0,vue="defile",panier=[];try{panier=JSON.parse(localStorage.getItem("panier"))||[]}catch(e){}
+$("nav").innerHTML=V.map(v=>`<button data-vue="${v[0]}">${v[1]}</button>`).join("");
+function montre(v){vue=v;$$("main>section").forEach(s=>s.classList.toggle("vu",s.id==v));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.vue==v));document.body.classList.toggle("accueil",v=="defile");const o=$("nav .on");$("nav").scrollLeft=o.offsetLeft-$("nav").clientWidth/3;document.body.style.background=v=="defile"?FONDS[i]:"#f4ecee"}
+$("#scene").innerHTML=D.map((p,k)=>`<img class="pose" src="img/${p.id}.png" alt="${p.nom}" data-k="${k}">`).join("");$("#mini").innerHTML=D.map((p,k)=>`<img src="${p.img}" alt="${p.nom}" data-k="${k}">`).join("");
+function defile(){$$(".pose").forEach((e,k)=>{const r=(k-i+6)%6;e.style.transform=`translateX(calc(-50% + ${[14,-7,-20,-30,-38,-45][r]}vw)) scale(${[1.08,.82,.68,.57,.48,.4][r]})`;e.style.zIndex=6-r;e.style.filter=`blur(${[0,1,2,4,6,8][r]}px) drop-shadow(0 10px 10px #0003)`});$("#nom").textContent=D[i].nom;$("#prix").innerHTML=prix(D[i]);if(vue=="defile")document.body.style.background=FONDS[i]}
+const va=k=>{i=(k+6)%6;defile()};$("#suiv").onclick=()=>va(i+1);$("#prec").onclick=()=>va(i-1);$("#choisir").onclick=()=>demande(D[i].id);setInterval(()=>{if(vue=="defile"&&!$("aside.ouvert"))va(i+1)},3800);
+$(".piste").innerHTML=["br","bro","bm","p1","rvi","d6","rm","bb","d2"].map(P).map(p=>`<figure data-voir="${p.id}"><img src="${p.img}" alt=""><figcaption>${p.nom}<br>${prix(p)}</figcaption></figure>`).join("");
+let n=0;function film(){const G=PRODUITS.filter(p=>p.cat!="Pagnes"&&p.cat!="Dentelles"),p=G[n++%G.length],im=$("#film img");im.src=p.img;im.animate([{opacity:0},{opacity:1}],600);$("#film figcaption").innerHTML=p.nom+"<br>"+prix(p)}film();setInterval(film,3000);
+function collection(c){$(".bento").innerHTML=PRODUITS.filter(p=>c=="Tout voir"||p.cat==c||p.teinte==c).map(p=>`<div class="carte" data-voir="${p.id}"><img src="${p.img}" alt="${p.nom}"><figcaption>${p.nom}<br>${prix(p)}</figcaption></div>`).join("");$$("#collection .filtres button").forEach(b=>b.classList.toggle("on",b.textContent==c))}
+const C={noir:"#1b1b1b",rose:"#c2367a",violet:"#6b3fa0",orange:"#d9791e",blanc:"#e8e6e2",vert:"#1f8a70",bleu:"#1f47a8",rouge:"#a81c2c"};
+$("#collection .filtres").innerHTML=["Tout voir",...new Set(PRODUITS.map(p=>p.cat)),...Object.keys(C)].map(x=>`<button data-filtre="${x}">${x}</button>`).join("");collection("Tout voir");
+$("#couleurs").innerHTML=Object.keys(C).map(c=>`<button data-c="${c}"><span class="pastille" style="background:${C[c]}"></span>${c}</button>`).join("");
+const K={rose:"vert",violet:"orange",orange:"bleu",bleu:"orange",vert:"rose",rouge:"blanc",blanc:"rouge",noir:"rouge"};let coul="bleu",mode="meme";
+function accord(){const c=mode=="meme"?coul:K[coul],l=PRODUITS.filter(p=>c=="noir"?p.id[0]=="p"||p.id=="rr"||p.id=="rm":p.teinte==c).slice(0,6);$("#trio").innerHTML=l.map(p=>`<div class="carte" data-voir="${p.id}"><img src="${p.img}" alt="${p.nom}"><figcaption>${p.nom}<br>${prix(p)}</figcaption></div>`).join("");$("#rang").innerHTML=l.slice(0,3).map(p=>`<div class="carte" data-voir="${p.id}"><img src="${p.img}" alt="${p.nom}"></div>`).join("");$("#verdict").textContent=`Votre accessoire : ${coul}. Nos propositions en ${c}.`;$$("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==coul));$$("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode==mode))}
+function couleur(a){let v=0,n=0,s=0;const t={};for(let k=0;k<a.length;k+=4){const [r,g,b]=[a[k],a[k+1],a[k+2]],M=Math.max(r,g,b),d=M-Math.min(r,g,b),S=M?d/M:0;if(S<.15&&M>200)continue;n++;v+=M/255;if(S<.3||M<50)continue;let H=M==r?(g-b)/d:M==g?2+(b-r)/d:4+(r-g)/d;H=(H*60+360)%360;const x=H<15||H>=345?(M>180&&S<.6?"rose":"rouge"):H<65?"orange":H<180?"vert":H<250?"bleu":H<300?"violet":"rose";t[x]=(t[x]||0)+1;s++}
+if(!n)return"blanc";return s/n<.2?(v/n<.4?"noir":"blanc"):Object.keys(t).sort((x,y)=>t[y]-t[x])[0]}
+$("#photo").onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=$("#apercu");im.src=URL.createObjectURL(f);im.hidden=false;try{await im.decode();const x=document.createElement("canvas").getContext("2d");x.drawImage(im,im.naturalWidth*.2,im.naturalHeight*.2,im.naturalWidth*.6,im.naturalHeight*.6,0,0,60,60);coul=couleur(x.getImageData(0,0,60,60).data);accord()}catch(err){$("#verdict").textContent="Cette photo ne peut pas être lue. Essayez une image JPG ou PNG."}};
+accord();
+const A=$("aside"),ouvre=h=>{A.innerHTML='<button data-fermer>Fermer</button>'+h;A.classList.add("ouvert")};
+function sauve(){try{localStorage.setItem("panier",JSON.stringify(panier))}catch(e){}$("#sac").textContent=`Panier (${panier.length})`}
 function ajoute(id){panier.push(id);sauve();voirPanier()}
-function voirPanier(){const l=panier.map(id=>PRODUITS.find(p=>p.id==id)).filter(Boolean);const d=$("#boite");
-d.innerHTML=`<h2>Votre panier</h2>${l.map((p,n)=>`<p>${p.nom}, ${prixTxt(p)} <button class="doux" data-oter="${n}" aria-label="Retirer">×</button></p>`).join("")||"<p>Choisissez une tenue et elle apparaîtra ici.</p>"}${l.length?`<input id="cli" placeholder="Votre nom"><input id="lieu" placeholder="Quartier ou ville de livraison"><button id="envoyer">Commander sur WhatsApp</button> `:""}<button class="doux" data-fermer>Fermer</button>`;
-if(!d.open)d.showModal();if(l.length)$("#envoyer").onclick=()=>open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`Bonjour Esther Store, je souhaite commander :\n${l.map(p=>"- "+p.nom+" ("+prixTxt(p)+")").join("\n")}\nNom : ${$("#cli").value}\nLivraison : ${$("#lieu").value}`))}
-document.onclick=e=>{const t=e.target.dataset;if(t.add)ajoute(t.add);if(t.voir){const p=PRODUITS.find(p=>p.id==t.voir);$("#boite").innerHTML=`<img src="${p.img}" alt=""><h2>${p.nom}</h2><p>${prixTxt(p)}</p><button data-add="${p.id}">Ajouter au panier</button> <button class="doux" data-fermer>Fermer</button>`;$("#boite").showModal()}
-if("oter" in t){panier.splice(+t.oter,1);sauve();voirPanier()}if("fermer" in t)$("#boite").close()};
-$("#ouvrir").onclick=voirPanier;$("#wa").href="https://wa.me/"+WHATSAPP;sauve();defile();
+function demande(id){const p=P(id),q=$("#q");q.innerHTML=`<img id="grand" src="${p.img}" alt="${p.nom}">${p.vues.length>1?p.vues.map((v,k)=>`<button data-photo="${v}">Vue ${k+1}</button>`).join(""):""}<h3>${p.nom}</h3><p>${prix(p)}</p><p>Voulez-vous l’ajouter à votre panier ?</p><button class="plein" data-add="${p.id}">Oui, ajouter</button><button data-non>Non, merci</button>`;if(!q.open)q.showModal()}
+const enLigne=location.protocol=="https:";
+function message(){const c=$("#cli").value.trim(),l=$("#lieu").value.trim();return`Bonjour Madame Esther, j’espère que vous allez bien.\nJe souhaite commander :\n${panier.map(P).map((p,k)=>`${k+1}. ${p.nom} : ${p.prix?f(p.prix):"prix à confirmer"}${enLigne?"\n"+new URL(p.img,location.href).href:""}`).join("\n")}\n${c?"Mon nom : "+c+"\n":""}${l?"Livraison : "+l+"\n":""}Pouvez-vous me confirmer la disponibilité, la taille et les frais de livraison ?\nMerci beaucoup.`}
+async function partager(){const texte=message();try{const files=await Promise.all([...new Set(panier)].map(async id=>new File([await(await fetch(P(id).img)).blob()],id+".jpg",{type:"image/jpeg"})));if(navigator.canShare&&navigator.canShare({files}))await navigator.share({files,text:texte});else wa(texte)}catch(e){if(e.name!="AbortError")wa(texte)}}
+function voirPanier(){const l=panier.map(P).filter(Boolean),t=l.reduce((s,p)=>s+(p.prix||0),0);ouvre(`<h2>Votre panier</h2>${l.map((p,k)=>`<p>${p.nom}<br>${prix(p)} <button data-oter="${k}">Retirer</button></p>`).join("")||"<p>Choisissez une tenue et elle apparaîtra ici.</p>"}${l.length?`<p><b>Total des prix affichés : ${f(t)}</b></p><input id="cli" placeholder="Votre nom"><input id="lieu" placeholder="Quartier, ville ou pays"><button class="plein" data-partage>Envoyer avec les photos</button><p>Dans WhatsApp, choisissez Esther Store (+229 96 53 05 00).</p><button data-envoi>Envoyer le texte directement à Esther</button>`:""}`)}
+const wa=t=>open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(t));$("#sac").onclick=voirPanier;
+document.addEventListener("click",e=>{const t=e.target.closest("button,[data-voir],[data-k]");if(!t)return;const d=t.dataset;
+if(d.vue)montre(d.vue);
+if(d.photo)$("#grand").src=`img/${d.photo}.jpg`;if(d.k){if(+d.k==i&&t.classList.contains("pose"))demande(D[i].id);else va(+d.k)}if(d.filtre)collection(d.filtre);if(d.c){coul=d.c;accord()}if(d.mode){mode=d.mode;accord()}if(d.parler)wa(d.parler);if(d.add)ajoute(d.add);
+if(d.voir)demande(d.voir);if("non" in d)$("#q").close();if(d.add){$("#q").close()}if("partage" in d)partager();if("oter" in d){panier.splice(+d.oter,1);sauve();voirPanier()}if("fermer" in d)A.classList.remove("ouvert");
+if("envoi" in d)wa(message())});
+montre("defile");defile();sauve();
 </script></body></html>
