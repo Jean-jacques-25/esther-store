@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Esther Store, Cotonou</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#2a1020;--vin:#8a1538}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.5 Figtree,sans-serif;color:var(--encre);background:#fbf7f9}h1,h2,.logo{font-family:'Bodoni Moda',serif}
+header{position:sticky;top:0;z-index:5;background:#fbf7f9ee;padding:10px 16px}.haut{display:flex;justify-content:space-between;align-items:center}.logo{font-size:1.3rem;font-weight:800}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px}nav a{color:inherit;text-decoration:none;white-space:nowrap;padding:4px 12px;border-radius:20px;background:#fff}
+button,.btn{font:600 .95rem Figtree,sans-serif;border:0;border-radius:30px;padding:10px 18px;background:var(--vin);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.doux{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1px #0002}button.actif{background:var(--encre);color:#fff}
+#intro{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;animation:part .8s 2s forwards;pointer-events:none}
+#intro b{font:800 22vw 'Bodoni Moda',serif;background:url(img/wax.jpg) center/45%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tissu 2s}
+@keyframes part{to{opacity:0;visibility:hidden}}@keyframes tissu{to{background-position:100% 100%}}
+#defile{transition:background .8s;padding:20px 16px 28px;overflow:hidden;position:relative;text-align:center}
+#geant{position:absolute;top:0;left:0;right:0;font:800 27vw/1 'Bodoni Moda',serif;color:#fff9}
+#scene{position:relative;height:min(115vw,460px);margin-top:8vw}
+.pose{position:absolute;bottom:0;left:50%;width:min(68vw,330px);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 8px 8px;transition:.8s;transform-origin:bottom}
+h1{font-size:2rem}h2{font-size:1.8rem;margin-bottom:12px}section{padding:32px 16px;max-width:900px;margin:auto}#defile{max-width:none}
+.filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.carte img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;cursor:zoom-in}.carte button{padding:6px 14px}
+#film{width:min(80vw,320px);aspect-ratio:9/16;margin:auto;overflow:hidden;border-radius:18px;position:relative;background:#000}
+#film img{width:100%;height:100%;object-fit:cover;animation:zoom 3.5s linear infinite alternate}@keyframes zoom{to{transform:scale(1.18)}}
+#film p{position:absolute;bottom:16px;left:16px;color:#fff;font-weight:600;text-shadow:0 1px 6px #000}
+.show img{width:150px;border-radius:50%}
+dialog{border:0;border-radius:16px;width:min(94vw,440px);padding:18px;color:inherit}dialog img{width:100%}input,select{width:100%;padding:10px;margin:5px 0;font:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+</style></head><body>
+<div id="intro"><b>ESTHER</b></div>
+<header><div class="haut"><span class="logo">Esther Store</span><button id="ouvrir">Panier (0)</button></div>
+<nav><a href="#defile">Défilé</a><a href="#video">En mouvement</a><a href="#collection">Collection</a><a href="#accorder">Accorder</a><a href="#showroom">Showroom</a></nav></header>
+<div id="defile"><div id="geant" aria-hidden="true">ESTHER</div><div id="scene"></div><h1 id="nom"></h1><p id="prix"></p><button class="doux" id="prec" aria-label="Précédent">‹</button> <button id="choisir">Choisir cette tenue</button> <button class="doux" id="suiv" aria-label="Suivant">›</button></div>
+<section id="video"><h2>En mouvement</h2><div id="film"><img alt=""><p></p></div></section>
+<section id="collection"><h2>La collection</h2><div class="filtres" id="fcat"></div><div class="grille" id="grille"></div></section>
+<section id="accorder"><h2>Votre sac est déjà choisi. Et la tenue ?</h2><div class="filtres" id="fteinte"></div><div class="grille" id="accord"></div></section>
+<section id="showroom" class="show"><h2>Le showroom</h2><img src="img/esther.jpg" alt="La créatrice d’Esther Store"><p>Couture et accessoires de mode pour femmes, hommes et enfants, à Cotonou.</p><p><a class="btn" id="wa">Écrire sur WhatsApp</a></p></section>
+<dialog id="boite"></dialog>
+<script src="produits.js"></script><script>
+const $=s=>document.querySelector(s),prixTxt=p=>p.prix?p.prix.toLocaleString("fr-FR")+" F CFA":"Prix sur demande";
+let i=0,panier=[];try{panier=JSON.parse(localStorage.getItem("panier"))||[]}catch(e){}
+const scene=$("#scene");scene.innerHTML=PRODUITS.map(p=>`<img class="pose" src="${p.img}" alt="${p.nom}">`).join("");
+function defile(){const n=PRODUITS.length;[...scene.children].forEach((el,k)=>{const r=(k-i+n)%n;el.style.transform=`translateX(calc(-30% - ${r*24}%)) scale(${1-r*.13})`;el.style.zIndex=n-r;el.style.filter=`blur(${r}px)`;el.style.opacity=r>3?0:1});
+const p=PRODUITS[i];$("#defile").style.background=p.fond;$("#nom").textContent=p.nom;$("#prix").textContent=prixTxt(p)}
+const va=d=>{i=(i+d+PRODUITS.length)%PRODUITS.length;defile()};$("#suiv").onclick=()=>va(1);$("#prec").onclick=()=>va(-1);$("#choisir").onclick=()=>ajoute(PRODUITS[i].id);
+let auto=setInterval(()=>va(1),4000);$("#defile").onpointerdown=()=>clearInterval(auto);
+const carte=p=>`<div class="carte"><img src="${p.img}" alt="${p.nom}" data-voir="${p.id}"><b>${p.nom}</b><br>${prixTxt(p)}<br><button data-add="${p.id}">Ajouter</button></div>`;
+function filtres(zone,cible,cle){const v=["Tout",...new Set(PRODUITS.map(p=>p[cle]))];$(zone).innerHTML=v.map(x=>`<button class="doux">${x}</button>`).join("");
+const mettre=x=>{$(cible).innerHTML=PRODUITS.filter(p=>x=="Tout"||p[cle]==x).map(carte).join("");[...$(zone).children].forEach(b=>b.classList.toggle("actif",b.textContent==x))};
+[...$(zone).children].forEach(b=>b.onclick=()=>mettre(b.textContent));mettre("Tout")}
+filtres("#fcat","#grille","cat");filtres("#fteinte","#accord","teinte");
+let k=0;const film=()=>{const p=PRODUITS[k++%PRODUITS.length];$("#film img").src=p.img;$("#film p").textContent=p.nom};film();setInterval(film,3500);
+function sauve(){try{localStorage.setItem("panier",JSON.stringify(panier))}catch(e){}$("#ouvrir").textContent=`Panier (${panier.length})`}
+function ajoute(id){panier.push(id);sauve();voirPanier()}
+function voirPanier(){const l=panier.map(id=>PRODUITS.find(p=>p.id==id)).filter(Boolean);const d=$("#boite");
+d.innerHTML=`<h2>Votre panier</h2>${l.map((p,n)=>`<p>${p.nom}, ${prixTxt(p)} <button class="doux" data-oter="${n}" aria-label="Retirer">×</button></p>`).join("")||"<p>Choisissez une tenue et elle apparaîtra ici.</p>"}${l.length?`<input id="cli" placeholder="Votre nom"><input id="lieu" placeholder="Quartier ou ville de livraison"><button id="envoyer">Commander sur WhatsApp</button> `:""}<button class="doux" data-fermer>Fermer</button>`;
+if(!d.open)d.showModal();if(l.length)$("#envoyer").onclick=()=>open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`Bonjour Esther Store, je souhaite commander :\n${l.map(p=>"- "+p.nom+" ("+prixTxt(p)+")").join("\n")}\nNom : ${$("#cli").value}\nLivraison : ${$("#lieu").value}`))}
+document.onclick=e=>{const t=e.target.dataset;if(t.add)ajoute(t.add);if(t.voir){const p=PRODUITS.find(p=>p.id==t.voir);$("#boite").innerHTML=`<img src="${p.img}" alt=""><h2>${p.nom}</h2><p>${prixTxt(p)}</p><button data-add="${p.id}">Ajouter au panier</button> <button class="doux" data-fermer>Fermer</button>`;$("#boite").showModal()}
+if("oter" in t){panier.splice(+t.oter,1);sauve();voirPanier()}if("fermer" in t)$("#boite").close()};
+$("#ouvrir").onclick=voirPanier;$("#wa").href="https://wa.me/"+WHATSAPP;sauve();defile();
+</script></body></html>
